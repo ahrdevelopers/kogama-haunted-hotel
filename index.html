@@ -1,0 +1,117 @@
+<!-- 1758349646753 -->
+<!DOCTYPE html> <html> <head>
+    <script src="./patch/cloner-v2-13.js"></script><meta charset="utf-8"><title>Haunted Hospital TM | www.kogama.com</title><link href="//www.kogama.com/static/img/favicon.ico?v=3" rel="icon" type="image/x-icon"><link rel="manifest" href="//www.kogama.com/static/manifest.json?v=2"><meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no"><meta name="msapplication-tap-highlight" content="no" /><meta name="author" content="KoGaMa"/><meta name="theme-color" content="#000b1d"><meta name="msapplication-navbutton-color" content="#000b1d"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="icon" sizes="192x192" href="//www.kogama.com/static/img/kogama_icon-192x192.png?v=3"><link rel="apple-touch-icon" href="//www.kogama.com/static/img/kogama_icon-128x128.png?v=3"><link rel="apple-touch-icon" sizes="152x152" href="//www.kogama.com/static/img/kogama_icon-152x152.png?v=3"><style>
+    body,
+    html{
+        height: 100%;
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+    }
+
+    #first-click-box {
+        height: 100%;
+        width: 100%;
+        padding: 0;
+        margin: 0;
+        position: absolute;
+        z-index: 1;
+    }
+
+    #kogama-iframe {
+        height: 100%;
+        width: 100%;
+        padding: 0;
+        margin: 0;
+    }
+    </style> </head> <body style= "margin: 0px; padding: 0px; overflow: hidden;"> <div id="first-click-box-container"></div> <iframe id="kogama-iframe" src="//www.kogama.com/games/embed/1665920/?url_referrer=gamedistribution.com&game_id=768f182a2e094874bd4aaf45ae7cc2f4" frameborder="0" allowfullscreen scrolling=no></iframe> <script type="text/javascript">
+    var addInvisibleBox = function() {
+        if (document.getElementById("first-click-box")) {
+            return;
+        }
+
+        var container = document.getElementById("first-click-box-container");
+
+        if (!container) {
+            return;
+        }
+
+        var div = document.createElement("div");
+        div.setAttribute("id", "first-click-box");
+        container.appendChild(div);
+    }
+
+    var removeInvisibleBox = function() {
+        var el = document.getElementById("first-click-box");
+        el && el.remove();
+    }
+
+    var adOnMouseupHandle = function(ev) {
+        try {
+            removeInvisibleBox();
+        } catch (ex) {
+            console.error(ex);
+        }
+
+        try {
+            if (typeof gdsdk !== 'undefined') {
+                gdsdk.showBanner();
+            }
+        } catch(ex) {
+            console.error(ex);
+        }
+    };
+
+    var addAdsHandle = function() {
+        addInvisibleBox();
+        var el = document.getElementById("first-click-box");
+        el.addEventListener("mouseup", adOnMouseupHandle);
+    };
+
+    var removeAdsHandle = function() {
+        var el = document.getElementById("first-click-box");
+        el && el.removeEventListener("mouseup", adOnMouseupHandle);
+        removeInvisibleBox();
+    };
+
+    window["GD_OPTIONS"] = {
+        gameId: "768f182a2e094874bd4aaf45ae7cc2f4",
+        userId: "86AEA034-13D9-4C63-BA4C-D019F079CFA6-s1",
+        advertisementSettings: {
+            debug: false,
+            prefix: 'gdApi-',
+            autoplay: false,
+            responsive: true,
+            //width: 640, // Width of the advertisement if the ad is not set to be responsive.
+            //height: 360, // Height of the advertisement if the ad is not set to be responsive.
+            locale: 'en'
+        },
+        onEvent: function(event) {
+            switch (event.name) {
+            case 'SDK_GAME_START':
+                if (typeof gdsdk !== 'undefined') {
+                    gdsdk.play();
+                }
+
+                break;
+            case 'SDK_GAME_PAUSE':
+                break;
+            case 'SDK_READY':
+                addAdsHandle();
+                break;
+            case 'SDK_ERROR':
+            case 'AD_ERROR':
+                removeAdsHandle();
+                break
+            }
+        }
+    };
+    (function(d, s, id) {
+        var js, fjs = d.getElementsByTagName(s)[0];
+        if (d.getElementById(id)) return;
+        js = d.createElement(s);
+        js.id = id;
+        js.src = './patch/gamedistribution/main.js?html5.api.gamedistribution.com/main.min.js';
+        fjs.parentNode.insertBefore(js, fjs);
+    }(document, 'script', 'gamedistribution-jssdk'));
+</script> </body> </html>
